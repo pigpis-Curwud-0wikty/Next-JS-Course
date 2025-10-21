@@ -1,9 +1,14 @@
+"use client";
+
 import Link from "next/link";
-import React from "react";
+import React, { useState } from "react";
 import { GrTechnology } from "react-icons/gr";
 import module from "./header.module.css";
+import { AiOutlineMenu } from "react-icons/ai";
+import { IoMdClose } from "react-icons/io";
 
 const Navbar = () => {
+  const [toggle, setToggle] = useState(false);
   return (
     <nav className={module.navbar}>
       <div>
@@ -12,21 +17,51 @@ const Navbar = () => {
           <GrTechnology />
           HOSTING
         </Link>
+        <div className={module.menu}>
+          {toggle ? (
+            <IoMdClose onClick={() => setToggle(false)} />
+          ) : (
+            <AiOutlineMenu onClick={() => setToggle(true)} />
+          )}
+        </div>
       </div>
-      <ul className={module.navlinks}>
-        <Link className={module.navlink} href={"/"}>
-          Home
-        </Link>
-        <Link className={module.navlink} href={"/articles"}>
-          Articles
-        </Link>
-        <Link className={module.navlink} href={"/about"}>
-          About
-        </Link>
-        <Link className={module.navlink} href={"/admin"}>
-          Admin Dashboard
-        </Link>
-      </ul>
+      <div
+        className={module.navlinksWrapper}
+        style={{
+          clipPath: (toggle && "polygon(0 0, 100% 0, 100% 100%, 0 100%)") || "",
+        }}
+      >
+        <ul className={module.navlinks}>
+          <Link
+            onClick={() => setToggle(false)}
+            className={module.navlink}
+            href={"/"}
+          >
+            Home
+          </Link>
+          <Link
+            onClick={() => setToggle(false)}
+            className={module.navlink}
+            href={"/articles"}
+          >
+            Articles
+          </Link>
+          <Link
+            onClick={() => setToggle(false)}
+            className={module.navlink}
+            href={"/about"}
+          >
+            About
+          </Link>
+          <Link
+            onClick={() => setToggle(false)}
+            className={module.navlink}
+            href={"/admin"}
+          >
+            Admin Dashboard
+          </Link>
+        </ul>
+      </div>
     </nav>
   );
 };
