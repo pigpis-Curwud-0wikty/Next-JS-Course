@@ -13,7 +13,7 @@ const page = async () => {
   if (!response.ok) {
     throw new Error("Failed to fetch articles");
   }
-  
+
   const articles: Articles[] = await response.json();
 
   return (
