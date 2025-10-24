@@ -1,11 +1,5 @@
 import ArticlesItems from "@/components/articles/articlesItems";
-
-type Articles = {
-  id: number;
-  userId: number;
-  title: string;
-  body: string;
-};
+import { Articles } from "@/utils/types";
 
 const page = async () => {
   const response = await fetch("https://jsonplaceholder.typicode.com/posts");
